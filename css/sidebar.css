@@ -1,0 +1,152 @@
+.sidebar {
+  width: 288px;
+  min-height: 100vh;
+  padding-right: 5px;
+  padding-left: 10px;
+  background-image: -webkit-gradient(linear, left top, right top, from(rgb(9, 59, 167)), to(rgb(123, 136, 172)));
+  background-image: linear-gradient(90deg, rgb(9, 59, 167) 0%, rgb(123, 136, 172) 100%);
+  font-size: 16px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: white;
+}
+.sidebar nav {
+  min-height: inherit;
+}
+.sidebar .navbar {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: start;
+}
+.sidebar .navbar-brand {
+  width: 100%;
+  margin-top: 5px;
+  color: silver;
+  text-align: center;
+}
+.sidebar .navbar-nav {
+  width: 100%;
+  margin-top: 10px;
+}
+.sidebar .navbar-nav .nav-item {
+  margin: 10px 0;
+}
+.sidebar .navbar-nav .nav-item .nav-link.submenu {
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.sidebar hr {
+  margin: 0 0 1rem 0;
+}
+.sidebar .nav-item .nav-link.submenu {
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.sidebar .menu > .nav-item > .nav-link {
+  color: white;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  position: relative;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+  -webkit-transition: all 0.3s linear;
+  transition: all 0.3s linear;
+}
+.sidebar .menu > .nav-item > .nav-link i {
+  margin-right: 5px;
+  font-size: 17px;
+}
+.sidebar .menu > .nav-item > .nav-link:hover {
+  color: white;
+  font-weight: bold;
+  background-image: -webkit-gradient(linear, left top, right top, from(rgb(3, 31, 92)), to(rgb(123, 136, 172)));
+  background-image: linear-gradient(90deg, rgb(3, 31, 92) 0%, rgb(123, 136, 172) 100%);
+}
+.sidebar .menu__submenu .nav-item .nav-link {
+  margin-left: 20px;
+  color: yellow;
+}
+.sidebar .menu__submenu .nav-item .nav-link:hover {
+  color: red;
+}
+.sidebar .nav-link[data-bs-toggle=collapse]::after {
+  width: 1rem;
+  font-weight: 900;
+  font-family: "Font Awesome 5 Free";
+}
+.sidebar .nav-link[data-bs-toggle=collapse].collapsed::after {
+  content: "\f105";
+}
+.sidebar .nav-link[data-bs-toggle=collapse]:not(.collapsed)::after {
+  content: "\f107";
+}
+
+.offcanvas-sidebar {
+  padding-right: 5px;
+  padding-left: 10px;
+  background-image: linear-gradient(109deg, rgb(18, 18, 18) 0%, rgb(142, 144, 150) 100%);
+  font-size: 16px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: white;
+}
+.offcanvas-sidebar .navbar-brand {
+  color: silver;
+}
+.offcanvas-sidebar .navbar-nav {
+  margin-top: 10px;
+}
+.offcanvas-sidebar .nav-item .nav-link.submenu {
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.offcanvas-sidebar .menu > .nav-item > .nav-link {
+  color: white;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  position: relative;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+  -webkit-transition: all 0.3s linear;
+  transition: all 0.3s linear;
+}
+.offcanvas-sidebar .menu > .nav-item > .nav-link i {
+  margin-right: 5px;
+  font-size: 17px;
+}
+.offcanvas-sidebar .menu > .nav-item > .nav-link:hover {
+  color: orange;
+  font-weight: bold;
+}
+.offcanvas-sidebar .menu__submenu .nav-item .nav-link {
+  margin-left: 20px;
+  color: yellow;
+}
+.offcanvas-sidebar .menu__submenu .nav-item .nav-link:hover {
+  color: red;
+}
+.offcanvas-sidebar .nav-link[data-bs-toggle=collapse]::after {
+  width: 1rem;
+  font-weight: 900;
+  font-family: "Font Awesome 5 Free";
+}
+.offcanvas-sidebar .nav-link[data-bs-toggle=collapse].collapsed::after {
+  content: "\f105";
+}
+.offcanvas-sidebar .nav-link[data-bs-toggle=collapse]:not(.collapsed)::after {
+  content: "\f107";
+}

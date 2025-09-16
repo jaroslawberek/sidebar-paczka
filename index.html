@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Sidebar test</title>
+</head>
+
+<body>
+    <header class="bg-dark navbar-dark">
+        <nav class="navbar d-lg-none">
+            <div class="container-fluid">
+                <button class="btn btn-outline-light" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar">
+                    ☰ Menu
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="d-flex">
+        <!-- SIDEBAR -->
+        <div id="sidebar" class="sidebar d-none d-lg-block">
+            <nav class="navbar menu-container">
+                <a class="navbar-brand" href="#">Navbar</a>
+            </nav>
+        </div>
+        <!-- END SIDEBAR -->
+
+        <div>Treść główna</div>
+    </div>
+
+    <!-- OFFCANVAS (mobile) -->
+    <div id="offcanvasSidebar" class="offcanvas-sidebar offcanvas offcanvas-start bg-dark text-white d-lg-none" tabindex="-1">
+        <div class="offcanvas-header">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+    </div>
+
+    <!-- MENU (jedno źródło) -->
+    <ul id="sidebar-menu" class="menu navbar-nav">
+        <hr class="sidebar-divider">
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-fw fa-cog"></i>
+                <span>Components</span>
+            </a>
+        </li>
+        <li class="nav-item position-relative">
+            <a class="nav-link submenu collapsed" role="button" data-bs-toggle="collapse" href="#sub1">
+                <div class="submenu-caption">
+                    <i class="fas fa-fw fa-table nav-link-icon"></i>
+                    <span>Tablice</span>
+                </div>
+            </a>
+            <ul class="menu__submenu navbar-nav collapse" id="sub1">
+                <li class="nav-item"><a href="#" class="nav-link"><span>Tablice jednowymiarowe</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><span>Tablice wielowymiarowe</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><span>Tablice asocjacyjne</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><span>Tablice różne</span></a></li>
+            </ul>
+        </li>
+        <hr class="sidebar-divider">
+        <li class="nav-item">
+            <a href="#" class="nav-link"><i class="fas fa-fw fa-tachometer-alt"></i><span>Dashboard</span></a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link"><i class="fas fa-fw fa-file"></i><span>Dashboard23</span></a>
+        </li>
+    </ul>
+
+    <script>
+        const menu = document.getElementById("sidebar-menu");
+        const sidebarContainer = document.querySelector("#sidebar .menu-container");
+        const offcanvasBody = document.getElementById("offcanvasSidebar");
+
+        function moveMenu() {
+            if (window.innerWidth >= 992) {
+                sidebarContainer.appendChild(menu);
+            } else {
+                offcanvasBody.appendChild(menu);
+            }
+        }
+        window.addEventListener("resize", moveMenu);
+        moveMenu();
+    </script>
+</body>
+
+</html>

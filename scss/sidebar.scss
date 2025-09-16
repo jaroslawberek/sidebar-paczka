@@ -1,0 +1,135 @@
+// ===============================
+// 🎨 Zmienne
+// ===============================
+$sidebar-font-family: "Segoe UI",
+Tahoma,
+sans-serif;
+$sidebar-font-size: 16px;
+$sidebar-max-width: 288px;
+$sidebar-min-height: 100vh;
+$sidebar-padding-r: 5px;
+$sidebar-padding-l: 10px;
+$sidebar-gradient: linear-gradient(90deg, rgb(9, 59, 167) 0%, rgb(123, 136, 172) 100%);
+$offcanvas-gradient: linear-gradient(109deg, rgba(18, 18, 18, 1) 0%, rgba(142, 144, 150, 1) 100%);
+// ===============================
+// 🎨 Mixiny!
+// ===============================
+@mixin menu-skin($base, $hover, $hover-bg: null) {
+    .nav-item .nav-link.submenu {
+        justify-content: space-between;
+    }
+    .menu>.nav-item>.nav-link {
+        color: $base;
+        display: flex;
+        position: relative;
+        align-items: center;
+        width: 100%;
+        //padding: 10px 0;
+        transition: all 0.3s linear;
+        i {
+            margin-right: 5px;
+            font-size: 17px;
+        }
+        &:hover {
+            color: $hover;
+            font-weight: bold;
+            @if $hover-bg !=null {
+                background-image: $hover-bg;
+            }
+        }
+    }
+}
+
+@mixin submenu-skin($base, $hover, $hover-bg: null) {
+    .menu__submenu {
+        .nav-item .nav-link {
+            margin-left: 20px;
+            color: $base;
+            &:hover {
+                color: $hover;
+                // background-image: none; // pewność
+            }
+        }
+    }
+}
+
+@mixin collapse-arrows {
+    .nav-link[data-bs-toggle="collapse"]::after {
+        width: 1rem;
+        font-weight: 900;
+        font-family: "Font Awesome 5 Free";
+    }
+    .nav-link[data-bs-toggle="collapse"].collapsed::after {
+        content: "\f105"; // fa-chevron-right
+    }
+    .nav-link[data-bs-toggle="collapse"]:not(.collapsed)::after {
+        content: "\f107"; // fa-chevron-down
+    }
+}
+
+// ===============================
+// 🔹 Sidebar (desktop)
+// ===============================
+.sidebar {
+    width: $sidebar-max-width;
+    min-height: $sidebar-min-height;
+    padding-right: $sidebar-padding-r;
+    padding-left: $sidebar-padding-l;
+    background-image: $sidebar-gradient;
+    font-size: $sidebar-font-size;
+    font-family: $sidebar-font-family;
+    color: white;
+    nav {
+        min-height: inherit;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: start;
+        justify-content: start;
+    }
+    .navbar-brand {
+        width: 100%;
+        margin-top: 5px;
+        color: silver;
+        text-align: center;
+    }
+    .navbar-nav {
+        width: 100%;
+        margin-top: 10px;
+        .nav-item {
+            margin: 10px 0;
+        }
+        .nav-item .nav-link.submenu {
+            justify-content: space-between;
+        }
+    }
+    hr {
+        margin: 0 0 1rem 0;
+    }
+    // główne linki
+    @include menu-skin(white, white, linear-gradient(90deg, rgb(3, 31, 92) 0%, rgb(123, 136, 172) 100%));
+    // submenu – osobno, bez gradientu
+    @include submenu-skin(yellow, red);
+    @include collapse-arrows;
+}
+
+// ===============================
+// 🔹 Offcanvas (mobile)
+// ===============================
+.offcanvas-sidebar {
+    padding-right: $sidebar-padding-r;
+    padding-left: $sidebar-padding-l;
+    background-image: $offcanvas-gradient;
+    font-size: $sidebar-font-size;
+    font-family: $sidebar-font-family;
+    color: white;
+    .navbar-brand {
+        color: silver;
+    }
+    .navbar-nav {
+        margin-top: 10px;
+    }
+    @include menu-skin(white, orange);
+    @include submenu-skin(yellow, red);
+    @include collapse-arrows;
+}
